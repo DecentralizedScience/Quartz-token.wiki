@@ -41,14 +41,14 @@ The token must be deployed in the local ethereum testnet (inside the container `
 
 In the command line, do the following:
 ```
-$ mkdir mytoken && cd mytoken
-$ npm init -y
+mkdir mytoken && cd mytoken
+npm init -y
 
-$ npm i --save-dev @openzeppelin/contracts
+npm i --save-dev @openzeppelin/contracts
 
-$ npm i truffle
+npm i truffle
 
-$ npx truffle init
+npx truffle init
 ```
 
 The `truffle-config.js`file must be modified adding a new network inside `networks`. This new network will be called `docker` and will be as follows:
@@ -79,45 +79,45 @@ Keep an eye in the Solidity versions. The source files currently work for Solidi
 
 First, compile the contracts:
 ```
-$ truffle compile
+truffle compile
 ```
 
 Then, migrate the contracts to the `docker` network:
 ```
-$ truffle migrate --network docker
+truffle migrate --network docker
 ```
 
 Copy the contract address that has been generated. This will be later used when initializing the dockers for the ethereum nodes.
 
 Open the Truffle console in the `docker` network:
 ```
-$ truffle console --network docker
+truffle console --network docker
 ```
 
 Now that the contract has been deployed, it can be accessed and interacted with by assigning the contract instance to a variable.
 ```
-> let quartz = await ERC20Quartz.deployed()
+let quartz = await ERC20Quartz.deployed()
 ```
 
 This operation can only be performed by the issuer of the contract. For anybody else with access to the network to have an instance of the contract to interact with, they must be provided the address of the contract, so they can do:
 ```
-> let quartz = await ERC20Quartz.at(<contract address in quotes>)
+let quartz = await ERC20Quartz.at(<contract address in quotes>)
 ```
 
 The contract address can be consulted by doing:
 ```
-> quartz.address
+quartz.address
 ```
 
 To check the accounts existing within the blockchain (to make a transaction to one of them or consult their balance) they can be consulted from the Truffle console:
 ```
-> accounts
+accounts
 ```
 
 If the initialization of the contract worked correctly, the first of the accounts, wich corresponds to the issuer (and will be later assigned to Alice) should have all the tokens that have been minted in the initialization.
 ```
-> let balance = await quartz.balanceOf(<clave publica de la primera cuenta>)
-> balance.toNumber()
+let balance = await quartz.balanceOf(<clave publica de la primera cuenta>)
+balance.toNumber()
 ```
 
 toNumber is necessary so the information is displayed in a natural way.
@@ -226,8 +226,8 @@ docker run -d \
 Next, change the exchange rates for the new coin using the API:
 ```
 curl -X PUT "http://192.168.128.4:7770/rates" -H "Authorization: Bearer hi_alice" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
- curl -X PUT "http://192.168.128.7:7770/rates" -H "Authorization: Bearer hi_bob" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
- curl -X PUT "http://192.168.128.9:7770/rates" -H "Authorization: Bearer hi_charlie" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
+curl -X PUT "http://192.168.128.7:7770/rates" -H "Authorization: Bearer hi_bob" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
+curl -X PUT "http://192.168.128.9:7770/rates" -H "Authorization: Bearer hi_charlie" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
 ```
 
 After that, create the accounts. Also here, a couple considerations have to be taken:
@@ -338,6 +338,3 @@ docker stop redis ethereum-testnet alice-node bob-node charlie-node alice-eth bo
 docker rm redis ethereum-testnet alice-node bob-node charlie-node alice-eth bob-eth bob-xrp charlie-xrp
 docker network rm local-ilp
 ```
-
-
-
