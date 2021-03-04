@@ -17,7 +17,7 @@ docker pull redis
 Start as explained in the ILP tutorial. The network, the redis container and the local Ethereum testnet must be initialized:
 
 ```
-docker network create --subnet=192.168.128.0/8 local-ilp
+docker network create --subnet=192.168.128.0/24 local-ilp
 
 docker run -d \
   --name redis \
