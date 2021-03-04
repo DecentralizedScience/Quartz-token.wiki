@@ -46,7 +46,7 @@ npm init -y
 
 npm i --save-dev @openzeppelin/contracts
 
-npm i truffle
+npm i truffle -g
 
 npx truffle init
 ```
