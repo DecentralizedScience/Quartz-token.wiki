@@ -35,7 +35,7 @@ docker run -d \
 ```
 
 ## Create the token
-> *Note: If you have downloaded the code from the repository, you can ignore this section. Skip to **Deploy the token**.*
+> *Note: If you have downloaded the code from the repository, **you can ignore this section**. Skip to **Deploy the token**.*
 
 The token must be deployed in the local ethereum testnet (inside the container `ethereum-testnet`).
 
