@@ -143,7 +143,7 @@ docker run -d \
   --token_address 0x770bC1820890415bB14a3B8f992c19caA74906aD \
   --connector_url http://alice-node:7771 \
   --redis_url redis://redis:6379/0 \
-  --asset_scale 0 \
+  --asset_scale 9 \
   --settlement_api_bind_address 0.0.0.0:3000
 
 docker run -d \
@@ -173,7 +173,7 @@ docker run -d \
   --token_address 0x770bC1820890415bB14a3B8f992c19caA74906aD \
   --connector_url http://bob-node:7771 \
   --redis_url redis://redis:6379/2 \
-  --asset_scale 0 \
+  --asset_scale 9 \
   --settlement_api_bind_address 0.0.0.0:3000
 
 docker run -d \
@@ -242,14 +242,14 @@ alice-cli accounts create alice \
   --auth hi_alice \
   --ilp-address example.alice \
   --asset-code QTZ \
-  --asset-scale 0 \
+  --asset-scale 9 \
   --ilp-over-http-incoming-token alice_password
 
 alice-cli accounts create bob \
   --auth hi_alice \
   --ilp-address example.bob \
   --asset-code QTZ \
-  --asset-scale 0 \
+  --asset-scale 9\
   --settlement-engine-url http://alice-eth:3000 \
   --ilp-over-http-incoming-token bob_password \
   --ilp-over-http-outgoing-token alice_password \
@@ -262,7 +262,7 @@ bob-cli accounts create alice \
   --auth hi_bob \
   --ilp-address example.alice \
   --asset-code QTZ \
-  --asset-scale 0 \
+  --asset-scale 9 \
   --max-packet-amount 100000 \
   --settlement-engine-url http://bob-eth:3000 \
   --ilp-over-http-incoming-token alice_password \
