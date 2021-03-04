@@ -1,6 +1,16 @@
 > *Note: This process is still being worked on, and it currently doesn't work properly*
 
 We will be adapting the [ILP tutorial to spin up a local network](https://interledger.org/spin-up-local-network.html), while deploying the Quartz token, for it to be used in the transactions.
+## Download docker images
+
+```
+docker pull interledgerrs/ilp-node
+docker pull interledgerrs/ilp-cli
+docker pull interledgerrs/ilp-settlement-ethereum
+docker pull trufflesuite/ganache-cli
+docker pull interledgerjs/settlement-xrp
+docker pull redis
+```
 
 ## Set up the environment
 
