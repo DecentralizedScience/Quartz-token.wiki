@@ -303,4 +303,31 @@ alice-cli pay alice \
 ```
 
 
+## Delete the nodes and start over
+
+### Only deleting the nodes, but keeping the network
+Delete the accounts:
+```
+alice-cli accounts delete alice --auth hi_alice
+alice-cli accounts delete bob --auth hi_alice
+bob-cli accounts delete alice --auth hi_bob
+bob-cli accounts delete charlie --auth hi_bob
+charlie-cli accounts delete bob --auth hi_charlie
+charlie-cli accounts delete charlie --auth hi_charlie
+```
+
+Remove the dockers:
+```
+docker stop alice-node bob-node charlie-node alice-eth bob-eth bob-xrp charlie-xrp
+docker rm alice-node bob-node charlie-node alice-eth bob-eth bob-xrp charlie-xrp
+```
+
+### Remove everything
+```
+docker stop redis ethereum-testnet alice-node bob-node charlie-node alice-eth bob-eth bob-xrp charlie-xrp
+docker rm redis ethereum-testnet alice-node bob-node charlie-node alice-eth bob-eth bob-xrp charlie-xrp
+docker network rm local-ilp
+```
+
+
 
