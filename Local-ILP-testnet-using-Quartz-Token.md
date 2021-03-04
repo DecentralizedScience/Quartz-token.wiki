@@ -22,7 +22,7 @@ docker network create --subnet=192.168.128.0/24 local-ilp
 docker run -d \
   --name redis \
   --network local-ilp \
-  --ip 192.168.128.1 \
+  --ip 192.168.128.111 \
   redis
 
 docker run -d \
