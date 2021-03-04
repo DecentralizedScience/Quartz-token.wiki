@@ -225,9 +225,9 @@ docker run -d \
 
 Next, change the exchange rates for the new coin using the API:
 ```
-curl -X PUT "http://192.168.128.4:7770/rates" -H "Authorization: Bearer hi_alice" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
-curl -X PUT "http://192.168.128.7:7770/rates" -H "Authorization: Bearer hi_bob" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
-curl -X PUT "http://192.168.128.9:7770/rates" -H "Authorization: Bearer hi_charlie" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.23,\"XRP\":3.25}"
+curl -X PUT "http://192.168.128.4:7770/rates" -H "Authorization: Bearer hi_alice" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.00,\"XRP\":0.000283}"
+curl -X PUT "http://192.168.128.7:7770/rates" -H "Authorization: Bearer hi_bob" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.00,\"XRP\":0.000283}"
+curl -X PUT "http://192.168.128.9:7770/rates" -H "Authorization: Bearer hi_charlie" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"QTZ\":1.00,\"XRP\":0.000283}"
 ```
 
 After that, create the accounts. Also here, a couple considerations have to be taken:
