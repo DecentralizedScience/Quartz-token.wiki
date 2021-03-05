@@ -127,7 +127,7 @@ toNumber is necessary so the information is displayed in a natural way.
 Following the ILP tutorial, initialize the nodes. A couple considerations have to be made:
 * The `token_address` is the address of the `ERC20Quartz` contract.
 * The ip's of the nodes are fixed, based on the ip of the local ethereum testnet (this initial ip can be checked from the console of the docker where the network is running). In this case, the ip of the network was set manually.
-* The asset scale is fixed to 0.
+* The asset scale is fixed to 9.
 * The exchange rate is provided by the API, so the parameter exchange_rate.provider is deleted.
 ```
 docker run -d \
