@@ -168,6 +168,11 @@ quartz-cli pay acc1 \
   --to http://quartz-node:7770/accounts/acc2/spsp
 ```
 
+You can also send the money by making a POST petition to the corresponding URL, manually. It would be as follows:
+```
+curl -X POST "http://192.168.128.7:7770/accounts/acc1/payments" -H "Authorization: Bearer acc1_password" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{\"receiver\":\"http://192.168.128.7:7770/accounts/acc2/spsp\",\"source_amount\":20}"
+```
+
 
 ## Delete the nodes and start over
 ### Only deleting the nodes, but keeping the network
