@@ -116,7 +116,7 @@ accounts
 
 If the initialization of the contract worked correctly, the first of the accounts, wich corresponds to the issuer (and will be later assigned to Alice) should have all the tokens that have been minted in the initialization.
 ```
-let balance = await quartz.balanceOf(<clave publica de la primera cuenta>)
+let balance = await quartz.balanceOf(<public key of the first account>)
 balance.toNumber()
 ```
 
