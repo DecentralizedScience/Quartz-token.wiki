@@ -1,4 +1,4 @@
-We will explain how to deploy the Quartz-specific ILP network in the server. This process is an adaptation of the one explained in ["Local ILP testnet using Quartz Token"](https://github.com/DecentralizedScience/Quartz-token/wiki/Local-ILP-testnet-using-Quartz-Token).
+We will explain how to deploy the Quartz-specific ILP network in the server. This process is an adaptation of the one explained in ["Local ILP testnet using Quartz Token"](https://github.com/DecentralizedScience/Quartz-token/wiki/Local-ILP-testnet-using-Quartz-Token). In particular, instructions to install docker packages and set up the ethereum testnet should be followed. Remember to use the **mnemonics** and passwords different from the examples, as we did in the actual installation. 
 
 This ILP network has only one node (the Quartz node) that connects to an Ethereum testnet and operates with both Ethereum and QTZ.
 
