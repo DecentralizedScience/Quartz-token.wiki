@@ -119,7 +119,7 @@ docker run -d \
   -e "RUST_LOG=interledger=trace" \
   --ip 192.168.128.7 \
   interledgerrs/ilp-node \
-  --ilp_address example.quartz \
+  --ilp_address quartz.to \
   --secret_seed 1604966725982139900555208458637022875563691455429373719368053354 \
   --admin_auth_token hi_quartz \
   --redis_url redis://redis:6379/4 \
@@ -144,14 +144,14 @@ alias     quartz-cli="docker run --rm --network local-ilp interledgerrs/ilp-cli 
 
 quartz-cli accounts create acc1 \
   --auth hi_quartz \
-  --ilp-address example.quartz \
+  --ilp-address quartz.to \
   --asset-code QTZ \
   --asset-scale 9 \
   --ilp-over-http-incoming-token acc1_password
 
 quartz-cli accounts create acc2 \
   --auth hi_quartz \
-  --ilp-address example.quartz \
+  --ilp-address quartz.to \
   --asset-code QTZ \
   --asset-scale 9 \
   --ilp-over-http-incoming-token acc2_password
